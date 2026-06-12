@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Inicio
+{% endblock %}
+
+{% block content %}
+
+<h1 class="titulo">
+Nuestro Menú Gourmet 🍴
+</h1>
+
+<div class="layout">
+
+    <!-- PRODUCTOS -->
+
+    <div class="cards">
+
+        {% for producto in productos %}
+
+        <div class="card fade-in">
+
+            <img
+            src="{{ producto.imagen }}"
+            alt="">
+
+            <h2>{{ producto.nombre }}</h2>
+
+            <p>{{ producto.descripcion }}</p>
+
+            <h3>${{ producto.precio }}</h3>
+
+        <button
+type="button"
+onclick="agregarCarrito({{ producto.id }})"
+class="btn">
+
+    Agregar 🛒
+
+</button>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- CARRITO LATERAL -->
+
+    <div class="sidebar">
+
+        <h2>
+            Carrito 🛒
+        </h2>
+
+        {% if session.get('carrito') %}
+
+            {% for producto in session.get('carrito') %}
+
+            <div class="sidebar-item">
+
+                <img
+                src="{{ producto.imagen }}">
+
+                <div>
+
+                    <h4>
+                        {{ producto.nombre }}
+                    </h4>
+
+                    <p>
+                        ${{ producto.precio }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            <a href="/carrito" class="btn">
+                Finalizar Pedido
+            </a>
+
+        {% else %}
+
+            <p>
+                Tu carrito está vacío
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+<script>
+
+async function agregarCarrito(id){
+
+    await fetch(`/agregar/${id}`);
+
+    location.reload();
+
+}
+
+</script>
+{% endblock %}

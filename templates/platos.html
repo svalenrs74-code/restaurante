@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Platos{% endblock %}
+
+{% block content %}
+
+<h2>Registrar Platos</h2>
+
+<form method="POST">
+
+    <input
+    type="text"
+    name="nombre"
+    placeholder="Nombre del plato"
+    required>
+
+    <input
+    type="number"
+    name="precio"
+    placeholder="Precio"
+    required>
+
+    <button type="submit">
+        Guardar
+    </button>
+
+</form>
+
+<hr>
+
+<h3>Platos Registrados</h3>
+
+{% for plato in platos %}
+
+<p>
+{{ plato.nombre }} - ${{ plato.precio }}
+</p>
+
+{% endfor %}
+
+{% endblock %}

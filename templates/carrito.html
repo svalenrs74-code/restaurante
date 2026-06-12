@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Carrito
+{% endblock %}
+
+{% block content %}
+
+<h1 class="titulo">
+Carrito de Compras 🛒
+</h1>
+
+<div class="checkout-layout">
+
+    <!-- PRODUCTOS -->
+
+    <div class="checkout-productos">
+
+        {% if carrito %}
+
+            {% for producto in carrito %}
+
+            <div class="carrito-card small-card">
+
+                <img
+                src="{{ producto.imagen }}"
+                alt="">
+
+                <div class="carrito-info">
+
+                    <h2>{{ producto.nombre }}</h2>
+
+                    <p>{{ producto.descripcion }}</p>
+
+                    <h3>${{ producto.precio }}</h3>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            <div class="total">
+
+                <h2>
+                    Total: ${{ total }}
+                </h2>
+
+            </div>
+
+        {% else %}
+
+            <div class="carrito-vacio">
+
+                <h2>
+                    Tu carrito está vacío 🛒
+                </h2>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- FORMULARIO -->
+
+    <div class="checkout-formulario">
+
+        <div class="formulario">
+
+            <form method="POST" action="/finalizar">
+
+                <input
+                type="text"
+                name="cliente"
+                placeholder="Nombre completo"
+                required>
+
+                <input
+                type="text"
+                name="celular"
+                placeholder="Celular"
+                required>
+
+                <select
+                name="tipo_pedido"
+                id="tipo_pedido"
+                onchange="mostrarDireccion()">
+
+                    <option value="Para llevar">
+                        Para llevar
+                    </option>
+
+                    <option value="En restaurante">
+                        Comer en restaurante
+                    </option>
+
+                </select>
+
+                <div id="direccion-box">
+
+                    <input
+                    type="text"
+                    name="direccion"
+                    placeholder="Dirección">
+
+                </div>
+
+                <select name="metodo_pago">
+
+                    <option value="Efectivo">
+                        💵 Efectivo
+                    </option>
+
+                    <option value="Tarjeta">
+                        💳 Tarjeta
+                    </option>
+
+                    <option value="Nequi">
+                        📱 Nequi
+                    </option>
+
+                    <option value="Daviplata">
+                        🟣 Daviplata
+                    </option>
+
+                </select>
+
+                <button type="submit">
+                    Finalizar Pedido
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function mostrarDireccion(){
+
+    const tipo =
+    document.getElementById('tipo_pedido').value;
+
+    const direccionBox =
+    document.getElementById('direccion-box');
+
+    if(tipo === 'Para llevar'){
+
+        direccionBox.style.display = 'block';
+
+    }else{
+
+        direccionBox.style.display = 'none';
+
+    }
+
+}
+
+mostrarDireccion();
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Pedido
+{% endblock %}
+
+{% block content %}
+
+<div class="formulario">
+
+    <h1>{{ producto.nombre }}</h1>
+
+    <img
+    src="{{ producto.imagen }}"
+    width="300">
+
+    <h2>${{ producto.precio }}</h2>
+
+    <p>{{ producto.descripcion }}</p>
+
+    <form method="POST">
+
+        <input
+        type="text"
+        name="cliente"
+        placeholder="Nombre completo"
+        required>
+
+        <input
+        type="text"
+        name="celular"
+        placeholder="Celular"
+        required>
+
+        <select name="tipo_pedido">
+
+            <option value="Para llevar">
+                Para llevar
+            </option>
+
+            <option value="En restaurante">
+                Comer en restaurante
+            </option>
+
+        </select>
+
+        <button type="submit">
+
+            Confirmar Pedido
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
